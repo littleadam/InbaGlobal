@@ -642,10 +642,12 @@ ul {
 
 .section-light {
   background: var(--bg);
+  color: var(--ink);
 }
 
 .section-white {
   background: #fff;
+  color: var(--ink);
 }
 
 .section-head {
