@@ -642,6 +642,7 @@ ul {
 
 .section-light {
   background: var(--bg);
+  color: var(--ink);
 }
 
 .section-white {
