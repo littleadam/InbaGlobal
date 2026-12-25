@@ -1882,16 +1882,27 @@ ul {
   transform: translate(-50%, 0);
 }
 
-/* ---------------- Reveal animation ---------------- */
+/* ---------------- Reveal animation ----------------
+   Content is visible by default. The animation only plays after JavaScript
+   adds .visible, so the page can never render blank if script fails. */
 .reveal {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.65s ease, transform 0.65s ease;
+  opacity: 1;
+  transform: none;
 }
 
 .reveal.visible {
-  opacity: 1;
-  transform: none;
+  animation: revealIn 0.55s ease;
+}
+
+@keyframes revealIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* ---------------- Responsive ---------------- */
@@ -4797,4 +4808,316 @@ html {
 
 .doc-callout--green strong {
   color: var(--navy);
+}
+
+/* =========================================================
+   High-contrast document readability pass + registration tab
+   (final overrides — deep forest text on clean light surfaces)
+   ========================================================= */
+
+:root {
+  --navy: #072F23;
+  --teal: #0E9B6B;
+  --teal-dark: #065F42;
+  --teal-light: #57D6A4;
+  --gold: #E8B33C;
+  --bg: #F1F7F3;
+  --white: #FFFFFF;
+  --ink: #0B1F18;
+  --muted: #3C5448;
+  --line: #C9DDD3;
+}
+
+body {
+  color: var(--ink);
+  background: #fff;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--navy);
+}
+
+::selection {
+  background: rgba(232, 179, 60, 0.4);
+  color: #0B1F18;
+}
+
+/* Document shell */
+.doc-hero {
+  background:
+    radial-gradient(900px 520px at 84% -8%, rgba(232, 179, 60, 0.2), transparent 60%),
+    linear-gradient(150deg, #031B14 0%, #0A4D38 58%, #072F23 100%);
+  color: #fff;
+}
+
+.doc-hero h1 {
+  color: #FFFFFF;
+}
+
+.doc-hero p {
+  color: #F0FAF4;
+}
+
+.doc-hero .eyebrow {
+  color: #FFE09A;
+}
+
+.doc-meta span {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+  color: #F4FBF7;
+}
+
+.doc-main {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.doc-toc {
+  background: #FFFFFF;
+  border-color: var(--line);
+}
+
+.doc-toc h2 {
+  color: #065F42;
+}
+
+.doc-toc a {
+  color: #24463A;
+  border-bottom-color: #DCEBE3;
+}
+
+.doc-toc a:hover {
+  color: #064E36;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.doc-section {
+  background: #FFFFFF;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.doc-section > h2,
+.doc-section h3 {
+  color: #052E22;
+}
+
+.doc-section > p,
+.doc-section > div > p,
+.doc-list li {
+  color: #1F352B;
+}
+
+.doc-num {
+  color: #065F42;
+}
+
+.doc-card {
+  background: #F1F7F3;
+  border-color: var(--line);
+}
+
+.doc-card strong,
+.doc-card p {
+  color: #152E23;
+}
+
+.doc-table {
+  color: var(--ink);
+}
+
+.doc-table thead th {
+  background: #072F23;
+  color: #FFE9B0;
+}
+
+.doc-table tbody th {
+  color: #063B2C;
+}
+
+.doc-table td {
+  color: #1F372C;
+}
+
+.doc-table tbody tr:nth-child(even) {
+  background: #F6FBF8;
+}
+
+.doc-callout {
+  background: #FFF6DC;
+  border-left-color: var(--gold);
+  color: #3F2C04;
+}
+
+.doc-callout strong {
+  color: #2A1D00;
+}
+
+.doc-callout--green {
+  background: #E8F6EE;
+  border-left-color: var(--teal);
+  color: #0A3526;
+}
+
+.doc-callout--green strong {
+  color: #052E22;
+}
+
+.doc-back,
+.text-link {
+  color: #065F42;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.doc-back:hover,
+.text-link:hover {
+  color: #033B29;
+}
+
+/* Horizontal tab strip inside the document hero */
+.doc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.doc-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 8px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #F2FBF6;
+  font-size: 0.8rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.doc-tabs a:hover {
+  background: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+.doc-tabs a.is-active {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #0B3B2E;
+}
+
+/* Registration page interactive checklist */
+.reg-checklist {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.reg-checklist li {
+  margin: 0;
+  padding: 0;
+}
+
+.reg-checklist label {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+  background: #FFFFFF;
+  color: #18332A;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  cursor: pointer;
+}
+
+.reg-checklist label:hover {
+  background: #F2FAF6;
+}
+
+.reg-checklist input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  accent-color: #0E9B6B;
+}
+
+.reg-checklist label:has(input:checked) {
+  border-left-color: var(--gold);
+  background: #F1F7F3;
+}
+
+.reg-step-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.reg-step {
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+  border-radius: 10px;
+  background: #FFFFFF;
+}
+
+.reg-step span {
+  display: inline-block;
+  margin-bottom: 6px;
+  color: #065F42;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.reg-step strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #052E22;
+  font-size: 0.98rem;
+}
+
+.reg-step p {
+  margin: 0;
+  color: #1F352B;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 760px) {
+  .reg-step-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .doc-tabs,
+  .doc-toc,
+  .site-header,
+  .site-footer,
+  .to-top,
+  .toast,
+  .no-print {
+    display: none !important;
+  }
+  .doc-layout {
+    display: block;
+  }
+  .doc-section {
+    break-inside: avoid;
+  }
 }
