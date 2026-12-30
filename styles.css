@@ -1,5 +1,5 @@
 /* =========================================================
-   INBA Global Trade — site styles
+   Inba Global Ventures — site styles
    Self-contained: no external fonts or frameworks required.
    ========================================================= */
 
@@ -2118,7 +2118,7 @@ ul {
 }
 
 /* =========================================================
-   INBA Global Trade — additional sections
+   Inba Global Ventures — additional sections
    ========================================================= */
 
 /* Three-column service grid */
@@ -2607,7 +2607,7 @@ ul {
 }
 
 /* =========================================================
-   INBA Global Trade — EXIM corporate restyle (overrides)
+   Inba Global Ventures — EXIM corporate restyle (overrides)
    ========================================================= */
 
 html {
@@ -3761,7 +3761,7 @@ html {
   content: "→";
 }
 
-/* Short-term contract staffing section */
+/* Short-term local representative section */
 .staff-band {
   position: relative;
   overflow: hidden;
@@ -4513,7 +4513,7 @@ html {
 }
 
 /* =========================================================
-   INBA Global Trade — Emerald & Warm Gold service theme
+   Inba Global Ventures — Emerald & Warm Gold service theme
    (final overrides: replaces earlier blue/orange palette)
    ========================================================= */
 
@@ -5102,6 +5102,81 @@ h3 {
   .reg-step-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Legal & compliance page checklist toolbar */
+.btn-outline {
+  border-color: #0E9B6B;
+  background: #FFFFFF;
+  color: #065F42;
+}
+
+.btn-outline:hover {
+  background: #E8F6EE;
+  border-color: #0B3B2E;
+  color: #052E22;
+}
+
+.btn-sm {
+  min-height: 38px;
+  padding: 0 16px;
+  font-size: 0.82rem;
+}
+
+.checklist-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 18px 0 14px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #F1F7F3;
+}
+
+.checklist-progress {
+  margin: 0;
+  color: #1F352B;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.checklist-progress strong {
+  color: #065F42;
+  font-weight: 800;
+}
+
+/* Public homepage privacy links and report evidence labels */
+.consent-line a,
+.form-privacy a {
+  color: #065F42;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.consent-line a:hover,
+.form-privacy a:hover {
+  color: #052E22;
+}
+
+.contact-note a,
+.footer-bottom a {
+  color: #FFE09A;
+  font-weight: 650;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.contact-note a:hover,
+.footer-bottom a:hover {
+  color: #FFFFFF;
+}
+
+.report-status {
+  line-height: 1.35;
 }
 
 @media print {

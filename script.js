@@ -1,5 +1,5 @@
 /* =========================================================
-   INBA Global Trade — interactions
+   Inba Global Ventures — interactions
    ========================================================= */
 
 (function () {
@@ -153,7 +153,7 @@
       if (!message) { problems.push("Please tell us what you want to accomplish in India."); messageField.classList.add("invalid"); }
       const consentField = document.getElementById("consent");
       if (consentField && !consentField.checked) {
-        problems.push("Please agree to be contacted about your enquiry.");
+        problems.push("Please agree to be contacted and accept the Privacy Notice.");
       }
 
       if (formError) {
@@ -162,9 +162,9 @@
       }
       if (problems.length) return;
 
-      const subject = "Requirement — " + service + " — INBA Global Trade";
+      const subject = "Requirement — " + service + " — Inba Global Ventures";
       const bodyLines = [
-        "Hello INBA Global Trade,",
+        "Hello Inba Global Ventures,",
         "",
         "I would like to discuss: " + service,
         "",
@@ -194,4 +194,29 @@
       showToast("Opening your email app…");
     });
   }
+
+  /* Internal checklists: live completion count and reset */
+  document.querySelectorAll("[data-checklist]").forEach(function (list) {
+    const boxes = Array.prototype.slice.call(list.querySelectorAll('input[type="checkbox"]'));
+    if (!boxes.length) return;
+    const counter = document.getElementById("launchProgress");
+    const counterStrong = counter ? counter.querySelector("strong") : null;
+
+    function updateCount() {
+      if (!counterStrong) return;
+      const done = boxes.filter(function (box) { return box.checked; }).length;
+      counterStrong.textContent = done + "/" + boxes.length;
+    }
+
+    boxes.forEach(function (box) { box.addEventListener("change", updateCount); });
+    updateCount();
+
+    document.querySelectorAll('[data-reset-checklist="' + list.id + '"]').forEach(function (button) {
+      button.addEventListener("click", function () {
+        boxes.forEach(function (box) { box.checked = false; });
+        updateCount();
+        showToast("Checklist reset");
+      });
+    });
+  });
 })();
